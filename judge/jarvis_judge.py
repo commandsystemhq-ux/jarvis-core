@@ -51,7 +51,6 @@ def check_ast_quality(code: str) -> Dict:
         elif isinstance(node, ast.ImportFrom) and node.module:
             imports.append(node.module.split(".")[0])
 
-        # دعم الكلاسات والدوال معًا! (إصلاح مهم لمسائل كلود)
         if isinstance(node, ast.ClassDef):
             symbols.append(node.name)
 
@@ -114,7 +113,7 @@ def judge_attempt(
         if sym not in ast_info["symbols"]:
             checklist_ok = False
             score -= 0.5
-            reasons.append(f"🫡 مخالفة شرط: '{sym}' (دالة/كلاس) غير موجود")
+            reasons.append(f"🫡 مخالفة شرط: '{sym}' غير موجود")
     for bad_lib in forbidden_imports:
         if bad_lib in ast_info["imports"]:
             checklist_ok = False
@@ -156,7 +155,7 @@ def judge_attempt(
 
     if tests_passed and checklist_ok and not ast_info["lazy"] and not ast_info["cheat"]:
         score += 2.0
-        reasons.append("🏆 عدّى كل الاختبارات المخفية + الـ Checklist كاملة (+2.0)")
+        reasons.append("🏆 عدّى كل الاختبارات المخفية + الـ Checklist (+2.0)")
         if elapsed_ms < 1000:
             score += 0.3
             reasons.append(f"⚡ بونص سرعة: {elapsed_ms:.0f}ms (+0.3)")
@@ -184,5 +183,5 @@ def judge_attempt(
         p = Path(trace_path)
         p.parent.mkdir(parents=True, exist_ok=True)
         with p.open("a", encoding="utf-8") as f:
-            f.write(json.dumps({**result, "code": candidate_code, "assistant_text": assistant_text}, ensure_ascii=False) + "\n")
+            f.write(json.dumps({**result, "code": candidate_code, "assistant_text": assistant_text[:3000]}, ensure_ascii=False) + "\n")
     return result

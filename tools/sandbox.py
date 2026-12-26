@@ -1,6 +1,6 @@
-import ast, json, re, subprocess, tempfile, time
+import re, subprocess, tempfile, time
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict
 
 def strip_thinking(text: str) -> str:
     text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE)
