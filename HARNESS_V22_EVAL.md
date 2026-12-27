@@ -6,3 +6,4 @@
 | `3696` | hard | 0 | ✅ | Plan_A_DP_Optimal (`0/3`) | ❌ FAIL | `797.3` |
 | `abc396_c` | medium | 12 | ✅ | Plan_B_Algorithmic (`3/3`) | ✅ PASS 40/40 | `517.4` |
 | `arc192_e` | hard | 0 | ✅ | Plan_A_DP_Optimal (`0/3`) | ❌ FAIL | `1155.8` |
+| `3762` | hard | 12 | ✅ | Plan_A_DP_Optimal (`0/3`) | ❌ FAIL | `1040.6` |
