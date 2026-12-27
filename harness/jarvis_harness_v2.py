@@ -100,7 +100,8 @@ def run_tests(code: str, row: dict, tests: list, timeout_each: int = 4):
                 try:
                     res = subprocess.run([sys.executable, str(tmp / "run.py")], cwd=tmpdir, input=json.dumps(tc), capture_output=True, text=True, timeout=timeout_each)
                     if res.returncode != 0:
-                        err = (res.stderr or res.stdout)[-400:].strip()
+                        lines = [l for l in (res.stderr or res.stdout).strip().splitlines() if l.strip()]
+                        err = '\n'.join(lines[-4:])[:350]
                         return False, idx, f"input={tc['input'][:120]} | {err}"
                 except subprocess.TimeoutExpired:
                     return False, idx, f"timeout>{timeout_each}s on input={tc['input'][:80]}"
