@@ -177,7 +177,7 @@ def judge_attempt(
     result = {
         "task_id": task_id, "score": round(score, 2),
         "passed": tests_passed and checklist_ok and not ast_info["lazy"] and not ast_info["cheat"],
-        "elapsed_ms": round(elapsed_ms, 1), "reasons": reasons, "pytest_output": pytest_output[:800],
+        "elapsed_ms": round(elapsed_ms, 1), "reasons": reasons, "pytest_output": pytest_output[-800:],
     }
     if trace_path:
         p = Path(trace_path)
